@@ -57,6 +57,7 @@
     bruno-cli
     podman-desktop
     pkgs.unstable.podman-compose
+    valentina
 
     # emulation
     pcsx2
@@ -74,6 +75,6 @@
 
     # games
     prismlauncher
-    nexusmods-app-unfree
+    # nexusmods-app-unfree
   ];
 }
