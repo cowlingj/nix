@@ -2,9 +2,9 @@
   description = "nix config";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     firefox-addons.url = "git+https://gitlab.com/rycee/nur-expressions.git?dir=/pkgs/firefox-addons";
     firefox-addons.inputs.nixpkgs.follows = "nixpkgs";
@@ -28,7 +28,7 @@
 
       # NixOS configuration entrypoint
       # Available through 'nixos-rebuild --flake .#your-hostname'
-      nixosConfigurations = rec {
+      nixosConfigurations = {
         "banana" = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs outputs;
@@ -107,21 +107,13 @@
             }
           ];
         };
-        "coffee" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs outputs;
-          };
-          modules = [
-            { networking.hostName = "coffee"; }
-            ./nixos/systems/base/desktop.nix
-            ./nixos/systems/coffee
-          ];
-        };
         "coffee2" = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs outputs;
           };
-          modules = coffee.modules ++ [
+          modules = [
+            ./nixos/systems/base/desktop.nix
+            ./nixos/systems/coffee
             { networking.hostName = "coffee"; }
             home-manager.nixosModules.home-manager {
               home-manager.extraSpecialArgs = {
@@ -148,27 +140,6 @@
           ];
         };
       };
-
-      # Standalone home-manager configuration entrypoint
-      # Available through 'home-manager --flake .#your-username@your-hostname'
-      homeConfigurations = {
-        "claudia@coffee" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          extraSpecialArgs = {
-            inherit
-              inputs
-              outputs
-              system
-              ;
-          };
-          modules = [
-            inputs.nix-flatpak.homeManagerModules.nix-flatpak
-            ./home-manager/users/base
-            ./home-manager/users/claudia
-          ];
-        };
-      };
-
 
       isoImages = {
         radiant-garden-installer = nixpkgs.lib.nixosSystem {
