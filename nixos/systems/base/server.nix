@@ -64,7 +64,7 @@
     optimise.automatic = true;
     settings = {
       auto-optimise-store = true;
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command" "flakes" ];
       flake-registry = "";
       download-buffer-size = 512 * 1024 * 1024;
     };
@@ -78,11 +78,11 @@
 
   services.avahi = {
     enable = true;
-    publish = {
-      enable = true;
-      domain = true;
-      addresses = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-domain = true;
+      publish-addresses = true;
     };
   };
 
@@ -98,7 +98,6 @@
     enable = true;
     defaultNetwork.settings.dns_enabled = true;
   };
-  virtualisation.containers.registries.search = [ "docker.io" ];
 
   users.groups.podman = {};
 
@@ -130,6 +129,4 @@
     dates = "05:00";
     runGarbageCollection = true;
   };
-
-  system.stateVersion = "24.11";
 }

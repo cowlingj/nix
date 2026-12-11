@@ -1,4 +1,9 @@
+{ lib, ...}:
 {
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
   networking.hostName = "banana";
 
   system.autoUpgrade.flake = "github:cowlingj/nix#banana";
@@ -23,7 +28,6 @@
       "log:/log"
       "data:/data"
     ];
-    serviceName = "dumb";
     environment = {
       TZ = "Europe/London";
       PUID = "1000";
@@ -37,4 +41,7 @@
       SYS_ADMIN = true;
     };
   };
+  systemd.services.podman-dumb.serviceConfig.User = lib.mkForce "server";
+
+  system.stateVersion = "26.11";
 }

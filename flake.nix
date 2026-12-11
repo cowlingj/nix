@@ -36,7 +36,6 @@
           modules = [
             ./nixos/systems/base/server.nix
             ./nixos/systems/banana
-            ./nixos/systems/banana/hardware-configuration.nix
           ];
         };
         "highwind" = nixpkgs.lib.nixosSystem {
