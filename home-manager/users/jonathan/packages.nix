@@ -39,7 +39,7 @@
     unrar
     xarchiver
     curl
-    proton-vpn
+    pkgs.unstable.proton-vpn
     libwacom
     showtime
     ventoy-full-gtk

@@ -1,7 +1,5 @@
 { 
-  inputs,
   pkgs,
-  lib,
   ...
 }: {
 
@@ -69,10 +67,7 @@
     python3
   ];
 
-  nix = let
-    # flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
-  in
-  {
+  nix = {
     optimise.automatic = true;
     settings = {
       auto-optimise-store = true;
@@ -81,9 +76,6 @@
       download-buffer-size = 512 * 1024 * 1024;
     };
 
-    # # make flake registry and nix path match flake inputs
-    # registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
-    # nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
     gc = {
       automatic = true;
       dates = "weekly";
@@ -107,49 +99,49 @@
     HandleLidSwitchDocked="ignore";
   };
 
-    services.openssh = {
-      enable = true;
-      ports = [ 22 ];
-      settings = {
-        PasswordAuthentication = false;
-      };
+  services.openssh = {
+    enable = true;
+    ports = [ 22 ];
+    settings = {
+      PasswordAuthentication = false;
     };
+  };
 
-    virtualisation.podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-    virtualisation.containers.registries.search = [ "docker.io" ];
+  virtualisation.podman = {
+    enable = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
+  virtualisation.containers.registries.search = [ "docker.io" ];
 
-    users.groups.podman = {};
+  users.groups.podman = {};
 
-    users.groups.server = {
-      gid = 1000;
-    };
-    users.users.server = {
-      uid = 1000;
-      group = "server";
-      isNormalUser = true;
-      extraGroups = [ "networkmanager" "wheel" "podman" ];
-      # shell = pkgs.zsh;
-      subUidRanges = [
-        {
-          count = 65536;
-          startUid = 100000;
-        }
+  users.groups.server = {
+    gid = 1000;
+  };
+  users.users.server = {
+    uid = 1000;
+    group = "server";
+    isNormalUser = true;
+    extraGroups = [ "networkmanager" "wheel" "podman" ];
+    # shell = pkgs.zsh;
+    subUidRanges = [
+      {
+        count = 65536;
+        startUid = 100000;
+      }
+    ];
+    subGidRanges = [
+      {
+        count = 65536;
+        startGid = 100000;
+      }
+    ];
+    openssh = {
+      authorizedKeys.keys = let publicKey = import ./public-key.nix; in [
+        publicKey
       ];
-      subGidRanges = [
-        {
-          count = 65536;
-          startGid = 100000;
-        }
-      ];
-      openssh = {
-        authorizedKeys.keys = let publicKey = import ./public-key.nix; in [
-          publicKey
-        ];
-      };
     };
+  };
 
   system.autoUpgrade = {
     enable = true;

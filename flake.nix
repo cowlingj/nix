@@ -29,6 +29,16 @@
       # NixOS configuration entrypoint
       # Available through 'nixos-rebuild --flake .#your-hostname'
       nixosConfigurations = rec {
+        "banana" = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs outputs;
+          };
+          modules = [
+            ./nixos/systems/base/server.nix
+            ./nixos/systems/banana
+            ./nixos/systems/banana/hardware-configuration.nix
+          ];
+        };
         "highwind" = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs outputs;
@@ -45,7 +55,7 @@
                 (final: prev: { unstable = nixpkgs-unstable.legacyPackages.${system}; })
               ];
             }
-            ./nixos/systems/base
+            ./nixos/systems/base/desktop.nix
             ./nixos/systems/highwind
             ./nixos/systems/highwind/duck-dns.nix
             ./packages/foundryvtt
@@ -80,7 +90,7 @@
                 "electron-39.8.10"
               ];
             }
-            ./nixos/systems/base
+            ./nixos/systems/base/desktop.nix
             ./nixos/systems/excalibur
             home-manager.nixosModules.home-manager {
               home-manager.extraSpecialArgs = {
@@ -104,7 +114,7 @@
           };
           modules = [
             { networking.hostName = "coffee"; }
-            ./nixos/systems/base
+            ./nixos/systems/base/desktop.nix
             ./nixos/systems/coffee
           ];
         };
