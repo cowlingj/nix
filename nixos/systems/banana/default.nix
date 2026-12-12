@@ -14,15 +14,17 @@
   virtualisation.oci-containers.containers.dumb = {
     image = "docker.io/iampuid0/dumb:latest";
     ports = [ 
+      "3000:3000"
       "3005:3005"
       "5055:5055"
+      "5432:5432"
       "7878:7878"
       "8096:8096"
-      "8282:8282"
       "8989:8989"
       "9696:9696"
     ];
     volumes = [
+      "riven:/riven/backend"
       "config:/config"
       "log:/log"
       "data:/data"
