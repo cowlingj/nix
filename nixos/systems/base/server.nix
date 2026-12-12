@@ -26,12 +26,16 @@
     LC_TIME = "en_GB.UTF-8";
   };
 
-  services.xserver.enable = false;
-
   programs.ssh.startAgent = false;
 
   # Configure console keymap
   console.keyMap = "uk";
+  console.useXkbConfig = true;
+  services.xserver.enable = false;
+  services.xserver.xkb = {
+    layout = "gb";
+    variant = "extd";
+  };
 
   services.fwupd.enable = true;
 
@@ -58,6 +62,8 @@
     usbutils
     gnupg
     python3
+    parted
+    pciutils
   ];
 
   nix = {
