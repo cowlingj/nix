@@ -29,7 +29,6 @@
   programs.ssh.startAgent = false;
 
   # Configure console keymap
-  console.keyMap = null;
   console.useXkbConfig = true;
   services.xserver.enable = false;
   services.xserver.xkb = {
