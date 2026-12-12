@@ -29,7 +29,7 @@
   programs.ssh.startAgent = false;
 
   # Configure console keymap
-  console.keyMap = "uk";
+  # console.keyMap = "uk";
   console.useXkbConfig = true;
   services.xserver.enable = false;
   services.xserver.xkb = {
