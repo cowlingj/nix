@@ -9,6 +9,7 @@
   boot.initrd.kernelModules = [ "wl" ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
+  boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
   
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [ "broadcom-sta-6.30.223.271-63-7.3.8" ];
