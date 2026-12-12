@@ -51,15 +51,16 @@
   };
   systemd.services.podman-hello.serviceConfig.User = lib.mkForce "server";
 
-  # networking.firewall.allowedTCPPorts = [
-  #   22
-  #   3005
-  #   5055
-  #   7878
-  #   8096
-  #   8282
-  #   8989
-  #   9696
-  # ];
+  networking.firewall.allowedTCPPorts = [
+    22
+    3005
+    5055
+    7878
+    8000
+    8096
+    8282
+    8989
+    9696
+  ];
   system.stateVersion = "26.11";
 }
