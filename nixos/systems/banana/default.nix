@@ -32,7 +32,6 @@
       "9696:9696"
     ];
     volumes = [
-      # "riven:/riven/backend"
       "config:/config"
       "log:/log"
       "data:/data"
