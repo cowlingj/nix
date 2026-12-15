@@ -15,7 +15,6 @@
     image = "dumb:upstream";
     imageFile = pkgs.dockerTools.buildImage {
       name = "dumb";
-      tag = "local";
       fromImage = pkgs.dockerTools.pullImage {
         imageName = "docker.io/iampuid0/dumb:latest";
         finalImageTag = "upstream";
