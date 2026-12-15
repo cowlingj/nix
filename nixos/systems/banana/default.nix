@@ -16,7 +16,11 @@
     imageFile = pkgs.dockerTools.buildImage {
       name = "dumb";
       tag = "local";
-      fromImage = "docker.io/iampuid0/dumb:latest";
+      fromImage = pkgs.dockerTools.pullImage {
+        imageName = "docker.io/iampuid0/dumb:latest";
+        imageDigest = "sha256:ce8c80775b0955cf5b89ab6e488b54cadaa0387929850aa77c5b404f88132dc8";
+        hash = "sha256-dZ+/QVc0SyRWKzKRvipXUBDhpXlAbd+xLrhppFclWkg=";
+      };
       runAsRoot = ''
         mkdir -p /backend/riven
         chown 1000:1000 /backend/riven
