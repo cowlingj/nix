@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix
   ];
@@ -12,7 +12,15 @@
   ];
 
   virtualisation.oci-containers.containers.dumb = {
-    image = "docker.io/iampuid0/dumb:latest";
+    imageFile = pkgs.dockerTools.buildImage {
+      name = "dumb";
+      tag = "local";
+      fromImage = "docker.io/iampuid0/dumb:latest";
+      runAsRoot = ''
+        mkdir -p /backend/riven
+        chown 1000:1000 /backend/riven
+      '';
+    };
     ports = [ 
       "3000:3000"
       "3005:3005"
