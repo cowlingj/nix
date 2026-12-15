@@ -12,6 +12,7 @@
   ];
 
   virtualisation.oci-containers.containers.dumb = {
+    image = "dumb:local";
     imageFile = pkgs.dockerTools.buildImage {
       name = "dumb";
       tag = "local";
