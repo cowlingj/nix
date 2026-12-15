@@ -15,8 +15,9 @@
     image = "dumb:upstream";
     imageFile = pkgs.dockerTools.buildImage {
       name = "dumb";
+      tag = "local";
       fromImage = pkgs.dockerTools.pullImage {
-        imageName = "docker.io/iampuid0/dumb:latest";
+        imageName = "docker.io/iampuid0/dumb";
         finalImageTag = "upstream";
         imageDigest = "sha256:ce8c80775b0955cf5b89ab6e488b54cadaa0387929850aa77c5b404f88132dc8";
         hash = "sha256-HPTs4qoN0K/HkWd9Kfyqwgw9YGMfsceBTU0mFG7iRiQ=";
