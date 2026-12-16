@@ -12,7 +12,7 @@
   ];
 
   virtualisation.oci-containers.containers.dumb = {
-    image = "dumb:upstream";
+    image = "dumb:local";
     imageFile = pkgs.dockerTools.buildLayeredImage {
       name = "dumb";
       tag = "local";
