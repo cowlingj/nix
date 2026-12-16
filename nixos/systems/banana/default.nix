@@ -25,9 +25,7 @@
       config.Entrypoint = ["/usr/bin/tini" "-s" "--" "python" "/main.py"];
       enableFakechroot = true;
       fakeRootCommands = ''
-        set -e
         mkdir -p /backend/riven
-        touch /backend/riven/test.txt
         chown 1000:1000 /backend/riven
       '';
     };
