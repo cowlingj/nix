@@ -25,8 +25,7 @@
       config.Entrypoint = ["/usr/bin/tini" "-s" "--" "python" "/main.py"];
       enableFakechroot = true;
       fakeRootCommands = ''
-        mkdir -p /backend/riven
-        chown 1000:1000 /backend/riven
+        mkdir -p /backend/riven && chown 1000:1000 /backend/riven
       '';
     };
     ports = [ 
