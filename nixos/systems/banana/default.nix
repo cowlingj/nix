@@ -27,6 +27,7 @@
       fakeRootCommands = ''
         set -e
         mkdir -p /backend/riven
+        touch /backend/riven/test.txt
         chown 1000:1000 /backend/riven
       '';
     };
