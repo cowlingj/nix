@@ -13,7 +13,7 @@
 
   virtualisation.oci-containers.containers.dumb = {
     image = "dumb:upstream";
-    imageFile = pkgs.dockerTools.buildImage {
+    imageFile = pkgs.dockerTools.buildLayeredImage {
       name = "dumb";
       tag = "local";
       fromImage = pkgs.dockerTools.pullImage {
@@ -22,7 +22,8 @@
         imageDigest = "sha256:ce8c80775b0955cf5b89ab6e488b54cadaa0387929850aa77c5b404f88132dc8";
         hash = "sha256-CYFZ4MGgA2/ZPfgzt7825AGG863Dd6Lkc40YozXTQbQ=";
       };
-      runAsRoot = ''
+      enableFakechroot = true;
+      fakeRootCommands = ''
         mkdir -p /backend/riven
         chown 1000:1000 /backend/riven
       '';
