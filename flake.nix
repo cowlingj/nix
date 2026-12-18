@@ -1,6 +1,11 @@
 {
   description = "nix config";
 
+  nixConfig = {
+    extra-substituters = "https://cachix.cachix.org";
+    extra-trusted-public-keys = "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=";
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -29,9 +34,20 @@
       # NixOS configuration entrypoint
       # Available through 'nixos-rebuild --flake .#your-hostname'
       nixosConfigurations = {
+        "strawberry" = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs outputs;
+            username = "strawberry";
+          };
+          modules = [
+            ./nixos/systems/base/server.nix
+            ./nixos/systems/strawberry
+          ];
+        };
         "banana" = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs outputs;
+            username = "banana";
           };
           modules = [
             ./nixos/systems/base/server.nix
@@ -142,6 +158,25 @@
       };
 
       isoImages = {
+        "bootstrap-arm" = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs outputs;
+          };
+          modules = [
+            ./nixos/systems/base/bootstrap.nix
+            {
+              nixpkgs.hostPlatform = "aarch64-linux";
+            }
+          ];
+        };
+        "bootstrap-x86" = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs outputs;
+          };
+          modules = [
+            ./nixos/systems/base/bootstrap.nix
+          ];
+        };
         radiant-garden-installer = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [

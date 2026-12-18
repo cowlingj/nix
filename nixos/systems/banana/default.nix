@@ -30,13 +30,12 @@
       '';
     };
     ports = [ 
-      "3000:3000" # ???
       "3005:3005" # dumb frontend
       "5055:5055" # seerr
-      "5432:5432" # ???
       "7878:7878" # radarr
       "8088:8088" # altmount
       "8096:8096" # jellyfin
+      "8282:8282" # decypharr
       "8989:8989" # sonarr
       "9696:9696" # prowlarr
     ];
@@ -59,15 +58,15 @@
     };
   };
 
-  networking.firewall.allowedTCPPorts = [
-    22
-    3005
-    5055
-    7878
-    8096
-    8282
-    8989
-    9696
-  ];
+  # networking.firewall.allowedTCPPorts = [
+  #   22
+  #   3005
+  #   5055
+  #   7878
+  #   8096
+  #   8282
+  #   8989
+  #   9696
+  # ];
   system.stateVersion = "26.11";
 }

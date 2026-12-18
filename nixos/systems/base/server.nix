@@ -1,5 +1,5 @@
 { 
-  pkgs, ...
+  pkgs, username, ...
 }: {
   # Bootloader
   boot.loader.systemd-boot.enable = true;
@@ -106,10 +106,10 @@
 
   users.groups.podman = {};
 
-  users.groups.server = {
+  users.groups.${username} = {
     gid = 1000;
   };
-  users.users.server = {
+  users.users.${username} = {
     uid = 1000;
     group = "server";
     isNormalUser = true;
