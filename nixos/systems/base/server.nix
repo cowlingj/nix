@@ -111,7 +111,7 @@
   };
   users.users.${username} = {
     uid = 1000;
-    group = "server";
+    group = username;
     isNormalUser = true;
     extraGroups = [ "networkmanager" "wheel" "podman" ];
     subUidRanges = [
