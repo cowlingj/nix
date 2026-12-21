@@ -5,6 +5,8 @@
 
   networking.hostName = "strawberry";
 
+  boot.loader.efi.canTouchEfiVariables = false;
+
   system.autoUpgrade.flake = "github:cowlingj/nix#strawberry";
 
   users.users.server.openssh.authorizedKeys.keys = [
