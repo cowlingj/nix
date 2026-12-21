@@ -106,11 +106,13 @@
 
   users.groups.podman = {};
 
-  users.groups.${username} = {
+  users.groups.server = {
     gid = 1000;
+    name = username;
   };
-  users.users.${username} = {
+  users.users.server = {
     uid = 1000;
+    name = username;
     group = username;
     isNormalUser = true;
     extraGroups = [ "networkmanager" "wheel" "podman" ];
