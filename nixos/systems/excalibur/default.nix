@@ -62,7 +62,6 @@
       gedit
       gnome-characters
       gnome-music
-      gnome-photos
       gnome-terminal
       gnome-tour
       hitori
@@ -75,6 +74,7 @@
       gnome-maps
       gnome-contacts
       gnome-software
+      loupe
       yelp
       snapshot
     ]

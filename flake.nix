@@ -1,10 +1,10 @@
 {
   description = "nix config";
 
-  nixConfig = {
-    extra-substituters = "https://cachix.cachix.org";
-    extra-trusted-public-keys = "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=";
-  };
+  # nixConfig = {
+  #   extra-substituters = "https://cachix.cachix.org";
+  #   extra-trusted-public-keys = "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=";
+  # };
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
@@ -39,6 +39,7 @@
             inherit inputs outputs;
             username = "strawberry";
           };
+          
           modules = [
             ./nixos/systems/base/server.nix
             ./nixos/systems/strawberry
