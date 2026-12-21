@@ -1,9 +1,9 @@
 { 
-  pkgs, username, ...
+  pkgs, username, lib, ...
 }: {
   # Bootloader
   boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
 
   # Networking
   networking.networkmanager.enable = true;
