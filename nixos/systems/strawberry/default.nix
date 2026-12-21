@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix
   ];
@@ -12,7 +12,23 @@
   ];
 
   virtualisation.oci-containers.containers.dumb = {
-    image = "docker.io/iampuid0/dumb:2.26.0";
+    image = "dumb:local";
+    imageFile = pkgs.dockerTools.buildLayeredImage {
+      name = "dumb";
+      tag = "local";
+      fromImage = pkgs.dockerTools.pullImage {
+        imageName = "docker.io/iampuid0/dumb";
+        finalImageTag = "upstream";
+        imageDigest = "sha256:ce8c80775b0955cf5b89ab6e488b54cadaa0387929850aa77c5b404f88132dc8";
+        hash = "sha256-CYFZ4MGgA2/ZPfgzt7825AGG863Dd6Lkc40YozXTQbQ=";
+      };
+      config.Entrypoint = ["/usr/bin/tini" "-s" "--" "python" "/main.py"];
+      enableFakechroot = true;
+      fakeRootCommands = ''
+        mkdir -p /mnt/debrid/decypharr_downloads/radarr:Debrid /mnt/debrid/decypharr_downloads/sonarr:Debrid
+        chown 1000:1000 /mnt/debrid/decypharr_downloads/radarr:Debrid /mnt/debrid/decypharr_downloads/sonarr:Debrid
+      '';
+    };
     ports = [ 
       "3005:3005" # dumb frontend
       "5055:5055" # seerr
