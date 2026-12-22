@@ -14,6 +14,8 @@
     firefox-addons.url = "git+https://gitlab.com/rycee/nur-expressions.git?dir=/pkgs/firefox-addons";
     firefox-addons.inputs.nixpkgs.follows = "nixpkgs";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -22,6 +24,7 @@
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
+      nixos-hardware,
       ...
     }@inputs:
     let
@@ -39,8 +42,9 @@
             inherit inputs outputs;
             username = "strawberry";
           };
-          
+
           modules = [
+            nixos-hardware.nixosModules.raspberry-pi-4
             ./nixos/systems/base/server.nix
             ./nixos/systems/strawberry
           ];
