@@ -6,6 +6,7 @@
   networking.hostName = "strawberry";
 
   boot.loader.efi.canTouchEfiVariables = false;
+  boot.loader.systemd-boot.enable = false;
 
   system.autoUpgrade.flake = "github:cowlingj/nix#strawberry";
 
