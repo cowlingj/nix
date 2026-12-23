@@ -47,8 +47,7 @@
     # privacy
     bitwarden-desktop
     bitwarden-cli
-    encfs
-    gencfsm
+    ecryptfs
     gnupg
 
     # development
