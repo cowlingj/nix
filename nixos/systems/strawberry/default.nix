@@ -8,6 +8,7 @@
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.systemd-boot.enable = false;
   hardware.raspberry-pi.firmware.enable = true;
+  hardware.raspberry-pi.firmware.uboot.enable = true;
 
   system.autoUpgrade.flake = "github:cowlingj/nix#strawberry";
 
