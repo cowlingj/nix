@@ -12,6 +12,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
+  boot.kernelParams = [ "video=HDMI-A-1:1920x1080@60D" ];
 
   fileSystems."/" =
     {
