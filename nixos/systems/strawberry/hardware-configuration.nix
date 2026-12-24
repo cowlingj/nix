@@ -19,7 +19,7 @@
       fsType = "ext4";
     };
 
-  fileSystems."/boot" =
+  fileSystems."/boot/firmware" =
     { 
       label = "BOOT";
       fsType = "vfat";
