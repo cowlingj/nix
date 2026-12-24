@@ -7,6 +7,7 @@
 
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.systemd-boot.enable = false;
+  boot.loader.generic-extlinux-compatible.enable = true;
   hardware.raspberry-pi.firmware.enable = true;
   hardware.raspberry-pi.firmware.uboot.enable = true;
 
