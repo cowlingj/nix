@@ -29,6 +29,13 @@
   programs.firefox.enable = true;
   programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
 
+  xdg.desktopEntries.gocryptmount = {
+    name = "Gocryptmount - Private";
+    genericName = "Mount Directory";
+    exec = "${pkgs.gocryptmount}/bin/gocryptmount ${config.xdg.configHome}/.Private ${config.xdg.configHome}/Private";
+    terminal = true;
+  };
+
   home.packages = with pkgs; [
     # communcation
     discord
@@ -51,6 +58,8 @@
     # privacy
     bitwarden-desktop
     bitwarden-cli
+    gocryptfs
+    gocryptmount
     gnupg
 
     # development

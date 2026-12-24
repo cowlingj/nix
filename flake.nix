@@ -70,20 +70,18 @@
             ./nixos/systems/highwind
             ./nixos/systems/highwind/duck-dns.nix
             ./packages/foundryvtt
+            ./packages/gocryptmount
             home-manager.nixosModules.home-manager {
               home-manager.extraSpecialArgs = {
                 inherit inputs system;
               };
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.users.jonathan = {pkgs, ...}: {
+              home-manager.users.jonathan = {
                 imports = [
                   inputs.nix-flatpak.homeManagerModules.nix-flatpak
                   ./home-manager/users/base
                   ./home-manager/users/jonathan
-                ];
-                home.packages = [
-                  pkgs.foundryvtt-wrapper
                 ];
               };
             }
