@@ -7,6 +7,7 @@
 
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.systemd-boot.enable = false;
+  hardware.raspberry-pi.firmware.enable = true;
 
   system.autoUpgrade.flake = "github:cowlingj/nix#strawberry";
 
@@ -35,8 +36,8 @@
     ports = [ 
       "3005:3005" # dumb frontend
       "5055:5055" # seerr
+      "6767:6767" # bazarr
       "7878:7878" # radarr
-      "8088:8088" # altmount
       "8096:8096" # jellyfin
       "8282:8282" # decypharr
       "8989:8989" # sonarr
@@ -61,15 +62,5 @@
     };
   };
 
-  # networking.firewall.allowedTCPPorts = [
-  #   22
-  #   3005
-  #   5055
-  #   7878
-  #   8096
-  #   8282
-  #   8989
-  #   9696
-  # ];
   system.stateVersion = "26.11";
 }
