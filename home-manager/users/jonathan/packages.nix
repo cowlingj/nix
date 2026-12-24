@@ -25,6 +25,10 @@
     enable = true;
     defaultEditor = true;
   };
+
+  programs.firefox.enable = true;
+  programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
+
   home.packages = with pkgs; [
     # communcation
     discord
@@ -47,7 +51,6 @@
     # privacy
     bitwarden-desktop
     bitwarden-cli
-    ecryptfs
     gnupg
 
     # development
@@ -74,6 +77,6 @@
 
     # games
     prismlauncher
-    # nexusmods-app-unfree
+    foundryvtt-wrapper
   ];
 }

@@ -1,27 +1,5 @@
 {
   "nodes": {
-    "firefox-addons": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "dir": "/pkgs/firefox-addons",
-        "lastModified": 1797998560,
-        "narHash": "sha256-0ReCFG7Y1V9rLCwAsK7Pbio4AN+S06yz4KkJkPG7eOw=",
-        "ref": "refs/heads/master",
-        "rev": "0bd12a9c825f3d7dbf7889b669e8600d2240ac6a",
-        "revCount": 5115,
-        "type": "git",
-        "url": "https://gitlab.com/rycee/nur-expressions.git"
-      },
-      "original": {
-        "dir": "/pkgs/firefox-addons",
-        "type": "git",
-        "url": "https://gitlab.com/rycee/nur-expressions.git"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -112,7 +90,6 @@
     },
     "root": {
       "inputs": {
-        "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
         "nixos-hardware": "nixos-hardware",

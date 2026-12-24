@@ -6,8 +6,6 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    firefox-addons.url = "git+https://gitlab.com/rycee/nur-expressions.git?dir=/pkgs/firefox-addons";
-    firefox-addons.inputs.nixpkgs.follows = "nixpkgs";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
@@ -62,9 +60,7 @@
             {
               networking.hostName = "highwind";
               nixpkgs.config.permittedInsecurePackages = [
-                "ventoy-gtk3-1.1.12"
-                "electron-39.8.10"
-                "nexusmods-app-unfree-0.21.1"
+                "ventoy-gtk3-1.1.18"
               ];
               nixpkgs.overlays = [
                 (final: prev: { unstable = nixpkgs-unstable.legacyPackages.${system}; })
@@ -101,8 +97,7 @@
             {
               networking.hostName = "excalibur";           
               nixpkgs.config.permittedInsecurePackages = [
-                "ventoy-gtk3-1.1.12"
-                "electron-39.8.10"
+                "ventoy-gtk3-1.1.18"
               ];
             }
             ./nixos/systems/base/desktop.nix

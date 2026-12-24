@@ -5,10 +5,8 @@
 }:
 {
   imports = [
-    ./firefox.nix
     ./packages.nix
     ./github.nix
-    # ./sirikali.nix
   ];
 
   programs.home-manager.enable = true;

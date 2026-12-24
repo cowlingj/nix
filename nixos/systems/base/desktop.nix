@@ -57,7 +57,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   services.fwupd.enable = true;
@@ -114,7 +113,7 @@
       optimise.automatic = true;
       settings = {
         auto-optimise-store = true;
-        experimental-features = "nix-command flakes";
+        experimental-features = ["nix-command" "flakes"];
         flake-registry = "";
         download-buffer-size = 512 * 1024 * 1024;
       };
