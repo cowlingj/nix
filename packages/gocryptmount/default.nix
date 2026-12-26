@@ -10,7 +10,7 @@
             zenity
           ];
           text = ''
-            "gocryptfs $1 $2" <<< "$(zenity --password --title 'enter mountpoint password')"
+            ${gocryptfs}/bin/gocryptfs "$1" "$2" <<< "$(${zenity}/bin/zenity --password --title 'enter mountpoint password')"
           '';
         };
     })

@@ -32,8 +32,8 @@
   xdg.desktopEntries.gocryptmount = {
     name = "Gocryptmount - Private";
     genericName = "Mount Directory";
-    exec = "${pkgs.gocryptmount}/bin/gocryptmount ${config.xdg.configHome}/.Private ${config.xdg.configHome}/Private";
-    terminal = true;
+    exec = "${pkgs.gocryptmount}/bin/gocryptmount ${config.home.homeDirectory}/.Private ${config.home.homeDirectory}/Private";
+    terminal = false;
   };
 
   home.packages = with pkgs; [
